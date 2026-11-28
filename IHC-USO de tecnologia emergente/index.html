@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PetMatch - Amigos para tu mascota</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<header>
+  <div class="logo">🐾 PetMatch</div>
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#mascotas">Mascotas</a>
+    <a href="#tecnologia">Tecnología</a>
+    <a href="#planes">Planes</a>
+    <button onclick="openModal('login')">Entrar</button>
+  </nav>
+</header>
+
+<section class="hero" id="inicio">
+  <h1>¡Encuentra el <span>match perfecto</span>!</h1>
+  <p>Conectamos mascotas para compartir amistad,
+  juegos y aventuras.</p>
+  <button onclick="openModal('register')">
+    Crear mi cuenta ❤️
+  </button>
+</section>
+
+<main class="container">
+
+<section id="mascotas">
+  <h2 class="section-title">🐶 Descubre nuevas amistades</h2>
+
+  <div class="cards" id="petCards">
+
+    <article class="card">
+      <img class="pet-photo"
+      src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=600"
+      alt="Max">
+      <h3>Max, 2 años</h3>
+      <p>Golden Retriever · Lima</p>
+      <p>Amigable y juguetón.</p>
+      <div class="actions">
+        <button class="secondary"
+        onclick="skipPet(this)">✕</button>
+        <button onclick="likePet('Max')">♥</button>
+      </div>
+    </article>
+
+    <article class="card">
+      <img class="pet-photo"
+      src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=600"
+      alt="Luna">
+      <h3>Luna, 3 años</h3>
+      <p>Bulldog · Lima</p>
+      <p>Le encanta conocer amigos.</p>
+      <div class="actions">
+        <button class="secondary"
+        onclick="skipPet(this)">✕</button>
+        <button onclick="likePet('Luna')">♥</button>
+      </div>
+    </article>
+
+    <article class="card">
+      <img class="pet-photo"
+      src="https://images.unsplash.com/photo-1517849845537-4d257902454a?w=600"
+      alt="Rocky">
+      <h3>Rocky, 1 año</h3>
+      <p>Beagle · Lima</p>
+      <p>Activo y aventurero.</p>
+      <div class="actions">
+        <button class="secondary"
+        onclick="skipPet(this)">✕</button>
+        <button onclick="likePet('Rocky')">♥</button>
+      </div>
+    </article>
+
+  </div>
+  <p class="notice" id="matchMessage"></p>
+</section>
+
+<section id="tecnologia">
+  <h2 class="section-title">🚀 Tecnología del futuro</h2>
+
+  <div class="features">
+
+    <article class="feature">
+      <h3>🥽 Realidad Aumentada (RA)</h3>
+      <p>Visualización de mascotas en 3D
+      mediante la cámara del celular.</p>
+      <button onclick="demo('RA')">Explorar</button>
+    </article>
+
+    <article class="feature">
+      <h3>🌐 Realidad Virtual (RV)</h3>
+      <p>Experiencias virtuales para conocer
+      mascotas y sus dueños.</p>
+      <button onclick="demo('RV')">Explorar</button>
+    </article>
+
+    <article class="feature">
+      <h3>📡 Internet de las cosas (IoT)</h3>
+      <p>Collares inteligentes, GPS y sensores
+      para mascotas.</p>
+      <button onclick="demo('IoT')">Explorar</button>
+    </article>
+
+    <article class="feature">
+      <h3>🌍 Computación espacial</h3>
+      <p>Integración de información digital
+      con espacios físicos.</p>
+      <button onclick="demo('Computación espacial')">
+      Explorar</button>
+    </article>
+
+  </div>
+</section>
+
+<section id="planes">
+  <h2 class="section-title">⭐ Nuestros planes</h2>
+
+  <div class="cards">
+
+    <article class="card plan">
+      <h3>Gratis</h3>
+      <div class="price">S/ 0</div>
+      <p>Perfil de mascota</p>
+      <p>Búsqueda de amistades</p>
+      <button onclick="openModal('register')">
+      Comenzar</button>
+    </article>
+
+    <article class="card plan">
+      <h3>Premium</h3>
+      <div class="price">S/ 19.90</div>
+      <p>Filtros avanzados</p>
+      <p>Más oportunidades de conexión</p>
+      <p>Experiencias exclusivas</p>
+      <button onclick="openModal('payment')">
+      Elegir Premium</button>
+    </article>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <h2>🐾 PetMatch</h2>
+  <p>Las mejores amistades comienzan con una huella.</p>
+  <p>Proyecto académico · 2026</p>
+</footer>
+
+<!-- LOGIN -->
+<div class="modal" id="login">
+  <div class="modal-content">
+    <button class="close"
+    onclick="closeModal('login')">✕</button>
+    <h2>Iniciar sesión</h2>
+    <form onsubmit="loginDemo(event)">
+      <input type="email" placeholder="Correo electrónico" required>
+      <input type="password" placeholder="Contraseña" required>
+      <button type="submit">Entrar</button>
+    </form>
+    <p>¿No tienes cuenta?
+      <a href="#" onclick="switchModal('login','register')">
+      Regístrate</a>
+    </p>
+    <p id="loginMessage" class="notice"></p>
+  </div>
+</div>
+
+<!-- REGISTRO -->
+<div class="modal" id="register">
+  <div class="modal-content">
+    <button class="close"
+    onclick="closeModal('register')">✕</button>
+    <h2>Crear cuenta</h2>
+    <form onsubmit="registerDemo(event)">
+      <input id="owner" placeholder="Nombre del dueño" required>
+      <input id="email" type="email" placeholder="Correo electrónico" required>
+      <input id="password" type="password" minlength="8"
+      placeholder="Contraseña (mínimo 8 caracteres)" required>
+      <input id="petName" placeholder="Nombre de tu mascota" required>
+      <select id="breed" required>
+        <option value="">Selecciona una raza</option>
+        <option>Golden Retriever</option>
+        <option>Bulldog</option>
+        <option>Beagle</option>
+        <option>Mestizo</option>
+        <option>Otra</option>
+      </select>
+      <button type="submit">Registrarme</button>
+    </form>
+    <p id="registerMessage" class="notice"></p>
+  </div>
+</div>
+
+<!-- PASARELA DE PAGO DEMOSTRATIVA -->
+<div class="modal" id="payment">
+  <div class="modal-content">
+    <button class="close"
+    onclick="closeModal('payment')">✕</button>
+    <h2>💳 PetMatch Premium</h2>
+    <p>Suscripción: S/ 19.90</p>
+    <form onsubmit="payDemo(event)">
+      <input placeholder="Nombre del titular" required>
+      <input placeholder="Número de tarjeta de prueba"
+      inputmode="numeric" required>
+      <input placeholder="MM/AA" required>
+      <input placeholder="CVV de prueba"
+      inputmode="numeric" required>
+      <button type="submit">Simular pago</button>
+    </form>
+    <p id="paymentMessage" class="notice"></p>
+    <small>Demostración académica. No ingresar datos bancarios reales.
+    No se realiza ningún cobro.</small>
+  </div>
+</div>
+
+</body>
+</html>
